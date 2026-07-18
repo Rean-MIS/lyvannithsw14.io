@@ -1,0 +1,95 @@
+<div class="container">
+  <h1>WELCOME TO PRODUCT INFORMATION</h1>
+  <div class="filter-box">
+      <input type="text" name="search" [(ngModel)]="searchText"
+      placeholder="Search product By ID and By Name.....">
+      <select name="category" [(ngModel)]="selectedcategory">
+          <option value="">All Category</option>
+          <option value="Soft Drink">Soft Drink</option>
+          <option value="Beer">Beer</option>
+          <option value="Water">Water</option>
+      </select>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>ProductID</th>
+        <th>ProductName</th>
+        <th>Quantity</th>
+        <th>Price ($)</th>
+        <th>Amounts ($)</th>
+        <th>Description</th>
+        <th>CreatedDate</th>
+        <th>CategoryName</th>
+        <th>Images</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for(p of filteredProducts; track p.productid){
+        <tr>
+          <td>{{p.productid}}</td>
+          <td>{{p.productname}}</td>
+          <td>{{p.quantity}} Units</td>
+          <td>{{p.price | currency}}</td>
+          <td>{{p.price * p.quantity | currency}}</td>
+          <td>{{p.description}}</td>
+          <td>{{p.created_date | date:'dd/MM/yyyy'}}</td>
+          <td>{{p.categoryname}}</td>
+          <td>
+           <img [src]="p.image" width="80" height="80" alt="product image">
+          </td>
+          <td>
+            <button class="edit-btn" (click)="editProduct(p)">Edit</button>
+            <button class="delete-btn" 
+            (click)="deleteProduct(p.productid)">Delete</button>
+          </td>
+        </tr>
+       }
+    </tbody>
+  </table>
+  @if(showDeleteModal){
+    <div class="modal">
+        <div class="modal-content">
+            <h1>Delete Product Information</h1>
+            <p>
+              Are you sure do you want to delete
+              productid: {{selectedId}} ?
+            </p>
+            <button class="delete-btn" (click)="confirmDelete()">
+              Yes Delete
+            </button>
+            <button class="cancel-btn" (click)="cancelDelete()">
+              Cancel
+            </button>
+        </div>
+    </div>
+  }
+  @if(showEditModal){
+    <div class="modal">
+        <div class="modal-content">
+            <h1>EDIT PRODUCT INFO</h1>
+            <input type="text" [(ngModel)]="editData.productname"
+            placeholder="Product Name">
+            <input type="number" min="0" [(ngModel)]="editData.quantity"
+            placeholder="Quantity">
+            <input type="number" min="0" step="0.01" [(ngModel)]="editData.price"
+            placeholder="Price">
+            <input type="date" [(ngModel)]="editData.created_date">
+            <textarea placeholder="Description" [(ngModel)]="editData.description">
+            </textarea>
+            <select [(ngModel)]="editData.categoryname">
+               <option value="Water">Water</option>
+               <option value="Beer">Beer</option>
+               <option value="Soft Drink">Soft Drink</option>
+            </select>
+            <button class="edit-btn" (click)="updateProduct()">
+              Update
+            </button>
+            <button class="cancel-btn" (click)="showEditModal=false">
+              Cancel
+            </button>
+        </div>
+    </div>
+  }
+</div>

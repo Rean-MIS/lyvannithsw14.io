@@ -1,0 +1,85 @@
+<div>
+    <h2>Product Information</h2>
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th>PRODUCT ID</th>
+                    <th>IMAGES</th>
+                    <th>PRODUCT NAME</th>
+                    <th>PRICE($)</th>
+                    <th>CATEGORY</th>
+                    <th>BRAND</th>
+                    <th>STOCK</th>
+                    <th>RATING</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let p of pageinatedProducts">
+                    <td>{{p.id}}</td>
+                    <td>
+                        <img [src]="p.thumbnail" 
+                        width="70px" height="70px">
+                    </td>
+                    <td>{{p.title}}</td>
+                    <td>${{p.price}}</td>
+                    <td>{{p.category}}</td>
+                    <td>{{p.brand}}</td>
+                    <td>{{p.stock}} Units</td>
+                    <td>{{p.rating}}/5</td>
+                    <td>
+                        <button class="btn btn-warning me-2">
+                            <i class="bi bi-pencil-square"></i>
+                            Edit
+                        </button>
+                        <button class="btn btn-danger">
+                            <i class="bi bi-trash"></i>
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="d-flex justify-content-center align-items-center mt-4">
+
+    <button
+        class="btn btn-outline-primary me-2"
+        (click)="firstPage()"
+        [disabled]="currentPage === 1">
+        <i class="bi bi-chevron-double-left"></i>
+        First
+    </button>
+
+    <button
+        class="btn btn-outline-secondary me-3"
+        (click)="previousPage()"
+        [disabled]="currentPage === 1">
+        <i class="bi bi-chevron-left"></i>
+        Previous
+    </button>
+
+    <span class="fw-bold fs-5">
+        Page {{ currentPage }} of {{ totalPages }}
+    </span>
+
+    <button
+        class="btn btn-outline-secondary ms-3 me-2"
+        (click)="nextPage()"
+        [disabled]="currentPage === totalPages">
+        Next
+        <i class="bi bi-chevron-right"></i>
+    </button>
+
+    <button
+        class="btn btn-outline-primary"
+        (click)="lastPage()"
+        [disabled]="currentPage === totalPages">
+        Last
+        <i class="bi bi-chevron-double-right"></i>
+    </button>
+
+    </div>
+
+</div>
